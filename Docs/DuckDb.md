@@ -1,6 +1,6 @@
 # DuckDB
 
-DuckDB is an embedded analytical database: it runs in the application that uses it and does not require a separate database server. Its SQL engine can query Parquet files directly, including selecting columns and filtering rows during the scan. DuckDB is also available for other languages and can read formats such as CSV.
+DuckDB is an embedded analytical database: it runs in the application that uses it and does not require a separate database server. Its SQL engine can query Parquet files directly, including selecting columns and filtering rows during the scan. DuckDB is also available for other languages and can read formats such as CSV. For C# examples, see the [.NET guide](DotNet.md).
 
 ## Install the Python packages
 

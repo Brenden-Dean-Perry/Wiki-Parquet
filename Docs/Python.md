@@ -1,6 +1,6 @@
 # Python
 
-This guide covers common Parquet workflows in Python with pandas and PyArrow. For Polars examples and a pandas comparison, see the [Polars guide](Polars.md). For SQL queries directly against Parquet files, see [DuckDB](DuckDb.md).
+This guide covers common Parquet workflows in Python with pandas and PyArrow. For Polars examples and a pandas comparison, see the [Polars guide](Polars.md). For SQL queries directly against Parquet files, see [DuckDB](DuckDb.md). For C# examples, see the [.NET guide](DotNet.md).
 
 ## Install
 
