@@ -1,6 +1,6 @@
 # Python
 
-This guide covers common Parquet workflows in Python with pandas and PyArrow. For SQL queries directly against Parquet files, see [DuckDB](DuckDb.md).
+This guide covers common Parquet workflows in Python with pandas and PyArrow. For Polars examples and a pandas comparison, see the [Polars guide](Polars.md). For SQL queries directly against Parquet files, see [DuckDB](DuckDb.md).
 
 ## Install
 
@@ -98,9 +98,23 @@ frame.to_parquet(
 
 This creates a directory containing multiple Parquet files, rather than one file. Read the directory as a dataset with `pd.read_parquet("data/events_by_type")`. Partitioning is useful when readers commonly filter by the partition column, but creating too many small files or partitions can hurt performance. Choose partition columns and file sizes based on how the data will be queried.
 
+## pandas and Polars
+
+Both libraries provide Python DataFrames and can read and write Parquet. The right choice depends on the surrounding code, workflow, and workload; benchmark representative data before making a performance decision.
+
+| Consideration | pandas | Polars |
+| --- | --- | --- |
+| Typical API | Familiar DataFrame operations; many operations execute eagerly. | Expression-based API with eager and lazy execution. |
+| Parquet workflow | `read_parquet` and `to_parquet`; the examples above use PyArrow as the Parquet engine. | `read_parquet` and `write_parquet` for eager work; `scan_parquet` for lazy query plans. |
+| Index | Supports a row index, which may be written to Parquet unless disabled. | Does not use a pandas-style index by default; represent needed identifiers as columns. |
+| Ecosystem | Broadly used across Python data-science libraries and integrations. | Separate DataFrame API; check compatibility when downstream tools expect pandas objects. |
+| Good starting point | Existing pandas projects, pandas-compatible libraries, and workflows that benefit from its established ecosystem. | New DataFrame workflows that benefit from expression chains or lazy query optimization. |
+
+For pandas, `index=False` is often appropriate when writing a dataset whose row index is not meaningful data. For Polars, use lazy scans when you can filter or select before materializing results. Neither choice guarantees a faster or smaller output for every dataset.
+
 ## Practical notes
 
 - Parquet stores data and schema metadata in a binary format; it is not intended for manual text editing.
 - Keep column names and types consistent when appending or combining files. Schema changes may require readers and downstream queries to be updated.
-- Use `columns` when you only need a subset of a wide dataset.
-- For larger-than-memory data, complex SQL, or exploring many files, see the [DuckDB guide](DuckDb.md).
+- Use column selection when you only need part of a wide dataset.
+- For SQL queries, larger-than-memory processing, or exploring many files, see the [DuckDB guide](DuckDb.md).
